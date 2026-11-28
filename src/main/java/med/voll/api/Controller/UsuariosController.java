@@ -1,6 +1,8 @@
 package med.voll.api.Controller;
 
 import jakarta.validation.Valid;
+import med.voll.api.Config.Auth.Token;
+import med.voll.api.Config.Auth.TokenService;
 import med.voll.api.Usuarios.DadosAutenticacao;
 import med.voll.api.Usuarios.Usuario;
 import org.springframework.http.ResponseEntity;
@@ -15,14 +17,26 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/login")
 public class UsuariosController {
 
-    private AuthenticationManager manager;
+    private final AuthenticationManager manager;
+
+    private final TokenService tokenService;
+
+    public UsuariosController(AuthenticationManager manager, TokenService tokenService) {
+        this.manager = manager;
+        this.tokenService = tokenService;
+    }
+
 
     @PostMapping
     public ResponseEntity login(@RequestBody @Valid DadosAutenticacao autenticacao) {
 
-        var token = new UsernamePasswordAuthenticationToken("admin", "admin");
+        var authToken = new UsernamePasswordAuthenticationToken(autenticacao.login(), autenticacao.senha());
 
-        var auth = manager.authenticate(token);
+        var auth = manager.authenticate(authToken);
+
+        var tokenJWT = tokenService.geraToken((Usuario) auth.getPrincipal());
+
+        return ResponseEntity.ok(new Token(tokenJWT));
     }
 
 }

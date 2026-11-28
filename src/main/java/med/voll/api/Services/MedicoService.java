@@ -1,25 +1,25 @@
 package med.voll.api.Services;
 
-import med.voll.api.Medicos.DadosAtualizaMedicos;
-import med.voll.api.Medicos.DadosMedicos;
-import med.voll.api.Medicos.ListaDadosMedicos;
-import med.voll.api.Medicos.Medicos;
+import med.voll.api.Medicos.*;
 import med.voll.api.Repositorio.MedicoRespository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
 public class MedicoService {
 
-    private MedicoRespository repository;
+    private final MedicoRespository repository;
 
     public MedicoService(MedicoRespository repository){
         this.repository = repository;
     }
 
-    public void cadastraMedico(DadosMedicos dados){
-        repository.save(new Medicos(dados));
+    public Medicos cadastraMedico(DadosMedicos dados){
+        var medico = new Medicos(dados);
+
+        return repository.save(medico);
     }
 
 
@@ -28,10 +28,12 @@ public class MedicoService {
                 .map(ListaDadosMedicos::new);
     }
 
-    public void atualizaMedico(DadosAtualizaMedicos dados){
+    public String atualizaMedico(DadosAtualizaMedicos dados){
         var medico = repository.getReferenceById(dados.id());
 
         medico.atualizaInformacoes(dados);
+
+        return medico.getNome();
     }
 
     //exclusão lógica

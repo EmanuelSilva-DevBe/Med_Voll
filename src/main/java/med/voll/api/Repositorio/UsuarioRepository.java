@@ -1,5 +1,6 @@
-package med.voll.api.Usuarios;
+package med.voll.api.Repositorio;
 
+import med.voll.api.Usuarios.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 
