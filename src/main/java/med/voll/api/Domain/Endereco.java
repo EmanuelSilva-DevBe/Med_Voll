@@ -1,9 +1,10 @@
-package med.voll.api.Endereco;
+package med.voll.api.Domain;
 
 import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import med.voll.api.Dtos.Endereco.DadosEndereco;
 
 @Embeddable
 @Getter

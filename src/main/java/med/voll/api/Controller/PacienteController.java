@@ -1,11 +1,9 @@
 package med.voll.api.Controller;
 
 import jakarta.validation.Valid;
-import med.voll.api.Medicos.DadosAtualizaMedicos;
-import med.voll.api.Pacientes.DadosAtualizaPaciente;
-import med.voll.api.Pacientes.DadosPacientes;
-import med.voll.api.Pacientes.ListaDadosPacientes;
-import med.voll.api.Pacientes.Paciente;
+import med.voll.api.Dtos.Pacientes.DadosAtualizaPaciente;
+import med.voll.api.Dtos.Pacientes.DadosPacientes;
+import med.voll.api.Dtos.Pacientes.ListaDadosPacientes;
 import med.voll.api.Services.PacienteService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

@@ -1,10 +1,12 @@
 package med.voll.api.Services;
 
-import med.voll.api.Medicos.*;
+import med.voll.api.Domain.Medicos;
+import med.voll.api.Dtos.Medicos.DadosAtualizaMedicos;
+import med.voll.api.Dtos.Medicos.DadosMedicos;
+import med.voll.api.Dtos.Medicos.ListaDadosMedicos;
 import med.voll.api.Repositorio.MedicoRespository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service

@@ -1,4 +1,4 @@
-package med.voll.api.Usuarios;
+package med.voll.api.Domain;
 
 
 import jakarta.persistence.*;

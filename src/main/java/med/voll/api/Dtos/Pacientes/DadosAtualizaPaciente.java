@@ -1,8 +1,7 @@
-package med.voll.api.Pacientes;
+package med.voll.api.Dtos.Pacientes;
 
 import jakarta.validation.constraints.NotNull;
-import med.voll.api.Endereco.DadosEndereco;
-import med.voll.api.Endereco.Endereco;
+import med.voll.api.Dtos.Endereco.DadosEndereco;
 
 public record DadosAtualizaPaciente(
         @NotNull

@@ -1,9 +1,9 @@
 package med.voll.api.Services;
 
-import med.voll.api.Pacientes.DadosAtualizaPaciente;
-import med.voll.api.Pacientes.DadosPacientes;
-import med.voll.api.Pacientes.ListaDadosPacientes;
-import med.voll.api.Pacientes.Paciente;
+import med.voll.api.Dtos.Pacientes.DadosAtualizaPaciente;
+import med.voll.api.Dtos.Pacientes.DadosPacientes;
+import med.voll.api.Dtos.Pacientes.ListaDadosPacientes;
+import med.voll.api.Domain.Paciente;
 import med.voll.api.Repositorio.PacienteRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

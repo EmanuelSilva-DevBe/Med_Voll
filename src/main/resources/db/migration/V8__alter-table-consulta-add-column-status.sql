@@ -1,0 +1,1 @@
+ALTER TABLE consultas ADD status_consulta boolean;

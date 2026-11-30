@@ -1,13 +1,16 @@
-package med.voll.api.Medicos;
+package med.voll.api.Domain;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import med.voll.api.Endereco.Endereco;
+import med.voll.api.Dtos.Medicos.DadosAtualizaMedicos;
+import med.voll.api.Dtos.Medicos.DadosMedicos;
 
-@Entity(name = "Medico")
+import java.util.List;
+
+@Entity(name = "medico")
 @Table(name = "medicos")
 @Getter
 @NoArgsConstructor
@@ -22,9 +25,13 @@ public class Medicos {
     private String email;
     private String telefone;
     private String crm;
+
     @Enumerated(EnumType.STRING)
     private Especialidade especialidade;
     private boolean ativo;
+
+    @OneToMany(mappedBy = "medico")
+    private List<Consulta> consultas;
 
     @Embedded
     private Endereco endereco;

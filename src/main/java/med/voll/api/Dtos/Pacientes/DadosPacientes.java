@@ -1,10 +1,8 @@
-package med.voll.api.Pacientes;
+package med.voll.api.Dtos.Pacientes;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
-import med.voll.api.Endereco.DadosEndereco;
-
-import java.awt.print.Pageable;
+import med.voll.api.Dtos.Endereco.DadosEndereco;
 
 public record DadosPacientes(
         @NotBlank

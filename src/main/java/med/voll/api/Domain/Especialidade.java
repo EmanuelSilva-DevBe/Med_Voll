@@ -1,4 +1,4 @@
-package med.voll.api.Medicos;
+package med.voll.api.Domain;
 
 public enum Especialidade {
     ORTOPEDIA,

@@ -1,4 +1,4 @@
-package med.voll.api.Config.Excpetions;
+package med.voll.api.Config.Exceptions;
 
 import org.springframework.validation.FieldError;
 

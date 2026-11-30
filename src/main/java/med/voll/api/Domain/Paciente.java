@@ -1,16 +1,19 @@
-package med.voll.api.Pacientes;
+package med.voll.api.Domain;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import med.voll.api.Endereco.Endereco;
+import med.voll.api.Dtos.Pacientes.DadosAtualizaPaciente;
+import med.voll.api.Dtos.Pacientes.DadosPacientes;
+
+import java.util.List;
 
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
-@Entity(name = "Pacientes")
-@Table(name = "paciente")
+@Entity(name = "paciente")
+@Table(name = "pacientes")
 public class Paciente {
 
     @Id
@@ -22,6 +25,8 @@ public class Paciente {
     private String email;
     private String telefone;
     private boolean ativo = true;
+    @OneToMany(mappedBy = "paciente")
+    private List<Consulta> consultasPacientes;
 
     @Embedded
     private Endereco endereco;

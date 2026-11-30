@@ -1,6 +1,8 @@
-package med.voll.api.Medicos;
+package med.voll.api.Dtos.Medicos;
 
-import med.voll.api.Endereco.Endereco;
+import med.voll.api.Domain.Medicos;
+import med.voll.api.Domain.Endereco;
+import med.voll.api.Domain.Especialidade;
 
 public record DadosDetalhamentoMedico(
         Long id,

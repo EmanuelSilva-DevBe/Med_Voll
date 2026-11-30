@@ -1,4 +1,6 @@
-package med.voll.api.Pacientes;
+package med.voll.api.Dtos.Pacientes;
+
+import med.voll.api.Domain.Paciente;
 
 public record ListaDadosPacientes(
         String nome,
