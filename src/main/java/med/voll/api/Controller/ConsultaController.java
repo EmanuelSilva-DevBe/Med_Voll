@@ -19,14 +19,14 @@ public class ConsultaController {
         this.consultaService = consultaService;
     }
 
-    @PostMapping
+    @PostMapping("agendar")
     @Transactional
     public ResponseEntity agendar(@RequestBody @Valid DadosAgendamentoConsulta dados){
         consultaService.agendar(dados);
         return ResponseEntity.ok(new DadosDetalhamentoConsulta(null, null, null, null));
     }
 
-    @DeleteMapping
+    @DeleteMapping("cancelar")
     @Transactional
     public ResponseEntity cancelaConsulta(DadosCancelamentoConsulta dados){
         consultaService.cancelarConsulta(dados);
