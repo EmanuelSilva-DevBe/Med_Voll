@@ -29,6 +29,10 @@ public class Consulta {
 
     private LocalDateTime data;
 
+    @Column(name = "motivo_cancelamento")
+    @Enumerated(EnumType.STRING)
+    private MotivoCancelamento motivoCancelamento;
+
     public void cancelaConsulta(){
         ativo = false;
     }
@@ -38,5 +42,9 @@ public class Consulta {
         this.paciente = paciente;
         this.data = data;
         this.ativo = true;
+    }
+
+    public void cancelar(MotivoCancelamento motivoCancelamento){
+        this.motivoCancelamento = motivoCancelamento;
     }
 }

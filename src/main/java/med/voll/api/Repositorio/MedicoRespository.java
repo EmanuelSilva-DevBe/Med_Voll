@@ -30,5 +30,14 @@ public interface MedicoRespository extends JpaRepository<Medicos, Long> {
             """)
     Medicos escolhaDoMedicoSemConsultaNaData(Especialidade especialidade, @NotNull @Future LocalDateTime data);
 
-    Boolean findAtivoById(Long aLong);
+
+    @Query("""
+            SELECT m FROM medico m
+            WHERE             
+            m.id = :id
+            and
+            m.ativo = true                                                                                                                      
+            """)
+    Boolean findAtivoById(Long id);
+
 }

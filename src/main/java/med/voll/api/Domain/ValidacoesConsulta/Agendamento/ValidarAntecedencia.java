@@ -1,14 +1,16 @@
-package med.voll.api.Domain.ValidacoesConsulta;
+package med.voll.api.Domain.ValidacoesConsulta.Agendamento;
 
 import med.voll.api.Config.Exceptions.ValidacaoException;
+import med.voll.api.Domain.ValidacoesConsulta.ValidadorDeAgendamentos;
 import med.voll.api.Dtos.Consulta.DadosAgendamentoConsulta;
-import org.springframework.data.geo.Distance;
+import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
 
-public class ValidarAntecedencia {
-    public void validarAntecedencia(DadosAgendamentoConsulta dados) {
+@Component
+public class ValidarAntecedencia implements ValidadorDeAgendamentos {
+    public void validar(DadosAgendamentoConsulta dados) {
         var dataDaConsulta = dados.data();
         var dataAgora = LocalDateTime.now();
 

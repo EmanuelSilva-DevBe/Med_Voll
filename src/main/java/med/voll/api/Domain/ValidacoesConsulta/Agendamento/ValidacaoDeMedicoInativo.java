@@ -1,10 +1,13 @@
-package med.voll.api.Domain.ValidacoesConsulta;
+package med.voll.api.Domain.ValidacoesConsulta.Agendamento;
 
 import med.voll.api.Config.Exceptions.ValidacaoException;
+import med.voll.api.Domain.ValidacoesConsulta.ValidadorDeAgendamentos;
 import med.voll.api.Dtos.Consulta.DadosAgendamentoConsulta;
 import med.voll.api.Repositorio.MedicoRespository;
+import org.springframework.stereotype.Component;
 
-public class ValidacaoDeMedicoInativo {
+@Component
+public class ValidacaoDeMedicoInativo implements ValidadorDeAgendamentos {
 
     private MedicoRespository medicoRespository;
 

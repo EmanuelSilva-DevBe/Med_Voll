@@ -1,11 +1,14 @@
-package med.voll.api.Domain.ValidacoesConsulta;
+package med.voll.api.Domain.ValidacoesConsulta.Agendamento;
 
 import med.voll.api.Config.Exceptions.ValidacaoException;
+import med.voll.api.Domain.ValidacoesConsulta.ValidadorDeAgendamentos;
 import med.voll.api.Dtos.Consulta.DadosAgendamentoConsulta;
+import org.springframework.stereotype.Component;
 
 import java.time.DayOfWeek;
 
-public class ValidacaoDeFuncionamento {
+@Component
+public class ValidacaoDeFuncionamento implements ValidadorDeAgendamentos {
 
     public void validar(DadosAgendamentoConsulta dados){
         var dataDaConsulta = dados.data();
